@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Session Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>AI Session Manager</h1>
+    </header>
+
+    <section class="stats-section">
+      <div class="stat-card">
+        <span class="stat-number" id="sessionCount">0</span>
+        <span class="stat-label">已保存会话</span>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <input type="text" id="searchInput" placeholder="搜索会话标题或内容..." class="search-input">
+    </section>
+
+    <section class="categories-section">
+      <div class="section-header">
+        <h2>分类管理</h2>
+        <button id="addCategoryBtn" class="btn-small">+ 新建分类</button>
+      </div>
+      <div id="categoryList" class="category-list">
+        <p class="empty-hint">暂无分类，点击"新建分类"创建</p>
+      </div>
+    </section>
+
+    <section class="recent-section">
+      <h2>最近会话</h2>
+      <div id="recentSessions" class="session-list">
+        <p class="empty-hint">暂无会话数据</p>
+      </div>
+    </section>
+
+    <footer class="popup-footer">
+      <button id="openSettingsBtn" class="btn-text">设置</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

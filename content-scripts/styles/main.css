@@ -1,0 +1,135 @@
+/* AI Session Manager - Content Script Styles */
+
+/* Floating Navigation Bar */
+.ai-session-navbar {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s ease;
+}
+
+.ai-session-navbar:hover {
+  opacity: 1;
+}
+
+/* Session Dot */
+.ai-session-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4361ee;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.ai-session-dot:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 8px rgba(67, 97, 238, 0.4);
+}
+
+.ai-session-dot.active {
+  background: #f72585;
+  box-shadow: 0 0 8px rgba(247, 37, 133, 0.4);
+}
+
+/* Session Preview Tooltip */
+.ai-session-preview {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  max-width: 300px;
+  z-index: 1000000;
+  pointer-events: none;
+}
+
+.ai-session-preview-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-session-preview-summary {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ai-session-preview-time {
+  font-size: 10px;
+  color: #999;
+  margin-top: 4px;
+}
+
+/* Search Overlay */
+.ai-session-search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 999998;
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.ai-session-search-box {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  width: 480px;
+  max-height: 60vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.ai-session-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.ai-session-search-input:focus {
+  border-color: #4361ee;
+}
+
+.ai-session-search-result {
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ai-session-search-result:hover {
+  background: #f0f4ff;
+}

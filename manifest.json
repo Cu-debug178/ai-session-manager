@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "AI Session Manager",
+  "version": "1.0.0",
+  "description": "管理AI网站会话的浏览器插件，支持ChatGPT、Claude、Gemini",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content-scripts/extractors/chatgpt.js",
+        "content-scripts/extractors/claude.js",
+        "content-scripts/extractors/gemini.js",
+        "content-scripts/ui/navbar.js",
+        "content-scripts/ui/search.js",
+        "content-scripts/init.js"
+      ],
+      "css": ["content-scripts/styles/main.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AI Session Manager"
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [{
+    "resources": ["content-scripts/styles/main.css"],
+    "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://claude.ai/*", "https://gemini.google.com/*"]
+  }]
+}
